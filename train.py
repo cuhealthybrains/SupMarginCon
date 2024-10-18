@@ -112,7 +112,7 @@ class ECAPAModel(nn.Module):
             total_steps = len(loader)  # Total number of steps in the epoch
             if num % 10 == 0 or num == total_steps:
                 # Calculate accuracy and other metrics for logging
-                accuracy = 100.0 * total_correct / total_samples
+                accuracy = len(labels) * total_correct / total_samples
                 current_time = time.strftime("%m-%d %H:%M:%S")
                 training_progress = 100.0 * num / total_steps
                 average_loss = total_loss / num
